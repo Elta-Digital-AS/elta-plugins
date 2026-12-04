@@ -497,5 +497,84 @@
     "The staging endpoint will later move to the production domain.",
     "Independent workspace connections require the corresponding Elta server update and native-client verification."
   ],
-  "catalogSha256": "6d48334a3e3ff7c6b705a55d66bf5f08bd1897a6f27992f98071ffa289ba57fe"
+  "catalogSha256": "6d48334a3e3ff7c6b705a55d66bf5f08bd1897a6f27992f98071ffa289ba57fe",
+  "launchPackaging": {
+    "nativeVersion": "0.4.0",
+    "pinnedPublicSource": "62b30597efe2b21ef46ee885dc72b9c39215de60",
+    "publicSourceReleaseBlocker": {
+      "status": "open",
+      "ciPin": ".github/workflows/workflow.yml:265",
+      "prepareCheck": "PLUGIN_PREPARE_DRIFT",
+      "nativeMarketplaceCheck": "NATIVE_MARKETPLACE_DRIFT",
+      "nextRelease": "Bump the native marketplace version beyond the published 0.4.0, regenerate the native marketplace trees, publish them with the updated plugin source, then pin the resulting public commit in CI."
+    },
+    "privateInstallAcceptance": "unverified",
+    "directoryApproval": "unverified",
+    "directorySubmissionBlocker": {
+      "status": "open",
+      "section": "6.2(b)",
+      "toolCount": 94,
+      "distinctDescriptionCount": 77,
+      "toolsWithDuplicateDescriptions": 21,
+      "requiredChange": "Give each of the 15 boilerplate write tools and each create, update and remove person/company pair a distinct operation-specific description in the canonical tool catalog.",
+      "audit": "directory-tools.json",
+      "submissionReady": false
+    },
+    "directoryPolicy": {
+      "section": "6.2(b)",
+      "url": "https://developers.openai.com/plugins/plugin-guidelines#6.2b",
+      "reviewedOn": "2026-12-04",
+      "publishedRevisionDate": null
+    },
+    "profiles": {
+      "native-claude-code": {
+        "surface": "Claude Code",
+        "distribution": "native",
+        "registration": "dynamic-public",
+        "mode": "code-mode",
+        "attachmentTransport": "native-declarations",
+        "externalAcceptance": "unverified"
+      },
+      "native-codex": {
+        "surface": "Codex CLI",
+        "distribution": "native",
+        "registration": "dynamic-public",
+        "mode": "code-mode",
+        "attachmentTransport": "native-declarations",
+        "externalAcceptance": "unverified"
+      },
+      "private-chatgpt": {
+        "surface": "ChatGPT web/Work",
+        "distribution": "private",
+        "registration": "publisher-registered-openai-app",
+        "mode": "named-tools",
+        "attachmentTransport": "openai-fileParams",
+        "externalAcceptance": "unverified"
+      },
+      "private-codex-workspace": {
+        "surface": "Codex workspace",
+        "distribution": "private",
+        "registration": "publisher-registered-openai-app",
+        "mode": "named-tools",
+        "attachmentTransport": "native-declarations",
+        "externalAcceptance": "unverified"
+      },
+      "private-claude": {
+        "surface": "Claude chat/Cowork",
+        "distribution": "private",
+        "registration": "publisher-registered-hosted-oauth",
+        "mode": "named-tools",
+        "attachmentTransport": "native-declarations",
+        "externalAcceptance": "unverified"
+      },
+      "openai-plugin-directory": {
+        "surface": "OpenAI Plugin Directory",
+        "distribution": "public-candidate",
+        "registration": "publisher-directory-registration",
+        "mode": "named-tools",
+        "attachmentTransport": "openai-fileParams",
+        "externalAcceptance": "unverified"
+      }
+    }
+  }
 }

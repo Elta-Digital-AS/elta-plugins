@@ -4,6 +4,12 @@ Candidate **0.3.0**. Native Claude Code/Codex uses the separate marketplace form
 
 These packages add a general Elta workflow and four read-only property/observation summaries. They support the released tools listed in `mcp-catalog.json`, including other domain reads, authorized image/file results and the existing write operations. They do not grant access themselves or create another authorization layer. Native-client acceptance is recorded in `client-matrix.json`; unverified rows are not supported-client claims.
 
+## Story 9.92 launch candidates
+
+Read the extracted `connection.json` to identify your client, registration and available interaction paths. For the local native Claude Code candidate, point `claude --plugin-dir` to the extracted plugin. For Codex, use the generated local marketplace at the build root. Both use dynamic OAuth registration and advertise Code Mode search and bounded metadata execution on a compatible endpoint. On these profiles, writes, file delivery and upload transfer use individual named tools. Code Mode needs a trusted host adapter that can enforce per-operation settings in discovery and dispatch.
+
+Private ChatGPT and Codex workspace candidates reference an existing publisher-managed MCP app. Private Claude uses the hosted OAuth details in its registration dossier. Private and public candidates use named discovery and calls. For uploads, follow the manifest's native declaration or `openai/fileParams` path only when available in the live client. Sync uses the schema and live availability of a supported collection operation. The directory candidate requires its own registration and approval. All launch-client acceptance remains unverified in the client matrix.
+
 ## Connect as a customer
 
 Choose Connect in the supported host, sign in to your own Elta account, select an eligible workspace and review its access choices. The AI client receives authorized data under its own terms; images can show people and private interiors. Files and writes have independent consent. Writes are off by default and also require the workspace owner's AI-write setting and the environment/database gates. Read-only customers can continue using the summary workflows.

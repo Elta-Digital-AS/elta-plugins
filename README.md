@@ -15,6 +15,20 @@ Customers connect, sign in personally, choose a workspace and approve scopes. Th
 
 Do not distribute a full-scope package until the target advertises every catalog scope: an unsupported request fails with `invalid_scope`, including a read-only user's reconnect. An existing narrow token may continue its authorized summary work. Installation, source tests and SDK mocks do not prove client workflows or enable customer traffic.
 
+## Reproduce the launch matrix
+
+From the application checkout, build the Story 9.92 candidates into a new local directory.
+
+```sh
+pnpm plugins:prepare --launch-output /absolute/unused/launch-output \
+  --mcp-url https://sta.elta.no/api/mcp \
+  --openai-app-id YOUR_REGISTERED_OPENAI_MCP_APP_ID
+```
+
+The command exports canonical schemas, annotations and sync metadata from the app and reconciles them with this mirror. Each ZIP includes the workflow files and a `connection.json` profile with OAuth scopes, discovery, dispatch, confirmation, file and sync requirements. `artifacts.json` records archive paths relative to the output directory and SHA-256 digests. Use the same resource and app ID to reproduce the same receipts and ZIP bytes.
+
+The native Claude Code and Codex candidates use dynamic OAuth registration. Private ChatGPT and Codex workspace candidates bind to the supplied publisher app reference. The private Claude dossier carries its hosted registration requirements. The OpenAI Plugin Directory dossier contains `directory-tools.json` with 94 independent named operations. Its policy review date and separate approval state are in the client matrix. These six candidates require the corresponding server profile and client acceptance before distribution.
+
 ## Prepare and check locally
 
 The public checkout owns authored guidance, release choices and acceptance records. The application mirror and native trees are derived. From the application checkout:

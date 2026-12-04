@@ -1,6 +1,6 @@
 # Incremental synchronization
 
-Read [the common contract](../mcp-contract.md) before using tools.
+Read [the common contract](../mcp-contract.md) before choosing a live sync-enabled collection operation.
 
 list_properties, list_property_placements, list_property_observations, list_account_observations, list_placement_templates and list_property_remediation_costs support their REST offset/sync modes: pageSize 1–100 (default 25), offset pageIndex 0–9007199254740991. The other ten modes are list_persons, list_companies, get_property_roles, list_account_inspections, list_property_inspections, list_property_documents, list_account_reports, list_property_reports, list_inspection_tools and list_certificates. These lists use pageSize 1–100/default 25 and offset pageIndex 0–1000000, except get_property_roles: offset takes no paging fields and returns a complete set/version; sync accepts pageSize only with changedSince, retains roles catalogue and never provides an actionable complete-set version. Offset-only tools also use their own REST bounds: pageSize 1–100; pageIndex 0–9007199254740991 for assigned properties, observation photos/completions/history and 0–1000000 for inspection checklists/report PDF generations. Follow each actual schema; role offset has no paging fields. Result byte limits may require a smaller page (template lists have a 2 MiB limit; ordinary lists 512 KiB); refusal returns no partial page. Never silently truncate.
 
