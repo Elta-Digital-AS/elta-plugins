@@ -9,9 +9,22 @@ import zipfile
 
 from build import APP_ID, ROOT, build, target_url
 
-URL = 'https://sta.elta.no/api/mcp'
+URL = 'https://elta.no/api/mcp'
 APP = 'asdk_app_' + 'a' * 32
 CLIENT = 'elta_app_AbCdEfGhIjKlMnOpQ'
+DESCRIPTION_GROUPS = [
+    ['create_company', 'create_person'],
+    [
+        'create_property', 'create_property_observation', 'create_property_placement',
+        'move_property_placement', 'remove_property_observation', 'remove_property_placement',
+        'reorder_property_placements', 'update_observation_completion_evidence',
+        'update_observation_evidence_requirement', 'update_observation_legacy_evidence',
+        'update_property', 'update_property_observation', 'update_property_observation_status',
+        'update_property_placement', 'update_property_status',
+    ],
+    ['remove_company', 'remove_person'],
+    ['update_company', 'update_person'],
+]
 
 
 class BuildTest(unittest.TestCase):
@@ -85,6 +98,83 @@ class BuildTest(unittest.TestCase):
         self.assertFalse((output / 'openai/.mcp.json').exists())
         self.assertFalse((output / 'claude/plugin.json').exists())
 
+    def launch_export(self):
+        catalog = json.loads((ROOT / 'mcp-catalog.json').read_text())
+        return {'catalog': catalog, 'tools': [
+            {'name': tool['name'], 'operationId': tool['operationId'],
+             'title': tool['name'], 'description': f"Description for {tool['name']}",
+             'inputSchema': {'type': 'object'}, 'outputSchema': {'type': 'object'},
+             'annotations': {'readOnlyHint': not tool['write'], 'destructiveHint': tool['destructive'],
+                             'idempotentHint': True, 'openWorldHint': False},
+             'sync': False,
+             **({'_meta': {'openai/fileParams': ['file', 'files']}}
+                if tool['name'] == 'start_observation_photo_upload' else {})}
+            for tool in catalog['tools']
+        ]}
+
+    def test_launch_receipts_and_archive_members_are_reproducible(self):
+        definitions = self.launch_export()
+        duplicates = {name: group[0] for group in DESCRIPTION_GROUPS for name in group}
+        for tool in definitions['tools']:
+            if tool['name'] in duplicates:
+                tool['description'] = f"Description for {duplicates[tool['name']]}"
+        first = self.run_build('first', tool_definitions=definitions)
+        second = self.run_build('second', tool_definitions=definitions)
+        self.assertEqual(len(first), 6)
+        self.assertEqual(first, second)
+        self.assertEqual((self.root / 'first/artifacts.json').read_bytes(),
+                         (self.root / 'second/artifacts.json').read_bytes())
+        for receipt in first:
+            archive = self.root / 'first' / receipt['archive']
+            self.assertEqual(archive.read_bytes(),
+                             (self.root / 'second' / receipt['archive']).read_bytes())
+            self.assertEqual(hashlib.sha256(archive.read_bytes()).hexdigest(), receipt['sha256'])
+            with zipfile.ZipFile(archive) as bundle:
+                self.assertEqual(bundle.read('connection.json'),
+                                 (self.root / 'first' / receipt['manifest']).read_bytes())
+                self.assertEqual(bundle.namelist(), sorted(bundle.namelist()))
+                self.assertEqual(sum(path.endswith('/SKILL.md') for path in bundle.namelist()), 5)
+                if receipt['candidate'] == 'openai-plugin-directory':
+                    directory = json.loads(bundle.read('directory-tools.json'))
+                    tools = directory.pop('tools')
+                    directory.pop('policy')
+                    self.assertEqual(directory, {
+                        'duplicateDescriptions': DESCRIPTION_GROUPS,
+                        'distinctDescriptionCount': 77,
+                        'toolCount': 94,
+                        'submissionReady': False,
+                    })
+                    self.assertEqual([tool['name'] for tool in tools],
+                                     [tool['name'] for tool in definitions['catalog']['tools']])
+                    self.assertNotIn('.app.json', bundle.namelist())
+
+    def test_description_audit_passes_for_unique_descriptions(self):
+        self.run_build(tool_definitions=self.launch_export())
+        path = self.root / 'output/openai-plugin-directory/directory-tools.json'
+        directory = json.loads(path.read_text())
+        self.assertEqual(directory['duplicateDescriptions'], [])
+        self.assertEqual(directory['distinctDescriptionCount'], directory['toolCount'])
+        self.assertIs(directory['submissionReady'], True)
+
+    def test_refuses_incomplete_or_noncanonical_launch_tool_identity(self):
+        for mutate in [
+            lambda data: data['tools'].pop(),
+            lambda data: data['tools'][0].update(name='execute_program'),
+            lambda data: data['tools'][0].update(annotations={'readOnlyHint': True}),
+        ]:
+            definitions = self.launch_export()
+            mutate(definitions)
+            with self.assertRaisesRegex(ValueError, 'LAUNCH_TOOL_DEFINITIONS_INVALID'):
+                self.run_build(tool_definitions=definitions)
+            self.assertFalse((self.root / 'output').exists())
+
+    def test_refuses_launch_export_with_outdated_scopes(self):
+        definitions = self.launch_export()
+        definitions['catalog']['scopes'].pop()
+        with self.assertRaisesRegex(ValueError, 'LAUNCH_CATALOG_DRIFT'):
+            self.run_build(tool_definitions=definitions)
+        self.assertFalse((self.root / 'output').exists())
+
     def test_ui_plugin_identifier_maps_to_registered_app_identifier(self):
         self.assertTrue(APP_ID.fullmatch('plugin_' + APP))
         self.run_build(openai_app_id='plugin_' + APP)
@@ -92,12 +182,12 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(app['apps']['elta']['id'], APP)
 
     def test_rejects_credentials_queries_fragments_non_https_or_other_resources(self):
-        for url in ['http://sta.elta.no/api/mcp', 'https://user:secret@sta.elta.no/api/mcp',
+        for url in ['http://elta.no/api/mcp', 'https://user:secret@elta.no/api/mcp',
                     URL + '?access_token=secret', URL + '#secret', URL + '/extra',
-                    'https://sta.elta.no/api/v1', 'https://sta.elta.no:444/api/mcp',
-                    'https://sta.elta.no /api/mcp', 'https://sta.elta.no:bad/api/mcp', 'https://${API_KEY}.example.com/api/mcp',
+                    'https://elta.no/api/v1', 'https://elta.no:444/api/mcp',
+                    'https://elta.no /api/mcp', 'https://elta.no:bad/api/mcp', 'https://${API_KEY}.example.com/api/mcp',
                     'https://%24SECRET.example.com/api/mcp', URL + '?', URL + '#',
-                    'https://@sta.elta.no/api/mcp']:
+                    'https://@elta.no/api/mcp']:
             with self.subTest(url=url), self.assertRaisesRegex(ValueError, 'MCP_TARGET_INVALID'):
                 target_url(url)
         self.assertEqual(target_url(URL), URL)

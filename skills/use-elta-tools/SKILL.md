@@ -3,7 +3,7 @@ name: use-elta-tools
 description: Work with connected Elta records across domains, view permitted images or files, or create, change and remove records through authorized MCP tools.
 ---
 
-Read [the common contract](../_shared/mcp-contract.md) before using tools. Live discovery and the authenticated connection decide which tools and schemas are available; the packaged catalog grants no authority.
+Read [the common contract](../_shared/mcp-contract.md) before using tools. Follow the installed discovery and dispatch profile. Use individual named tools for writes, files and uploads, and a sync-enabled collection tool for cursor workflows.
 
 1. Identify the requested outcome and connected workspace. Clarify ambiguous workspace, record or mutation targets. Resolve Elta's host namespace through discovery; never guess a tool name or substitute another workspace.
 2. Load the required guides below for this task only. Ordinary metadata lookup needs no additional guide. Do not load unrelated domain guides or historical release notes. If the task changes, load its newly required guides before acting.

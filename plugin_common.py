@@ -125,13 +125,13 @@ def load_matrix(source, catalog, policy, url, connections):
     return matrix
 
 
-def write_archive(path, files, compresslevel=None):
-    with zipfile.ZipFile(path, 'x', compression=zipfile.ZIP_DEFLATED,
+def write_archive(path, files, compresslevel=None, compression=zipfile.ZIP_DEFLATED):
+    with zipfile.ZipFile(path, 'x', compression=compression,
                          compresslevel=compresslevel) as bundle:
         for name, data in sorted(files.items()):
             entry = zipfile.ZipInfo(name, date_time=(2000, 1, 1, 0, 0, 0))
             entry.create_system = 3
             entry.external_attr = 0o100644 << 16
-            entry.compress_type = zipfile.ZIP_DEFLATED
+            entry.compress_type = compression
             bundle.writestr(entry, data, compresslevel=compresslevel)
     return hashlib.sha256(path.read_bytes()).hexdigest()

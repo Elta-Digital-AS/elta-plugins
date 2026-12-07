@@ -47,7 +47,7 @@ class GuidanceTest(unittest.TestCase):
         cls.scratch = tempfile.TemporaryDirectory()
         cls.addClassCleanup(cls.scratch.cleanup)
         cls.root = Path(cls.scratch.name).resolve()
-        build(cls.root / 'registered', 'https://sta.elta.no/api/mcp',
+        build(cls.root / 'registered', 'https://elta.no/api/mcp',
               'asdk_app_' + 'a' * 32, 'elta_app_AbCdEfGhIjKlMnOpQ')
         build_marketplaces(cls.root / 'native')
         cls.packages = [cls.root / 'registered' / p for p in ('openai', 'claude')]

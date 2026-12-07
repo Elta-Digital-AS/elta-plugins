@@ -1,6 +1,6 @@
 # Elta for Claude Code and Codex
 
-Native candidate **0.3.20** contains five skills with task-specific guidance for the 95-tool, 20-scope catalog at `https://sta.elta.no/api/mcp`. Requested scopes are in `connection.json`; live discovery, workspace permissions and consent determine what can run. This guidance update adds no scope or tool and needs no reconnect by itself.
+Native candidate **0.5.0** contains five skills with task-specific guidance for the 94-tool, 20-scope catalog at `https://elta.no/api/mcp`. Requested scopes are in `connection.json`; live discovery, workspace permissions and consent determine what can run. This breaking candidate removes inspection rename and replaces inspection `name` with immutable `controlNumber`; see [release notes](RELEASE-HISTORY.md). Scopes and grants are unchanged.
 
 Native workflows remain unverified in `client-matrix.json`. Distribute only after the matching backend advertises every requested scope and the hosted/native release gates are accepted. An older server can reject the entire OAuth request with `invalid_scope`; it does not silently reduce the requested scopes.
 
@@ -38,4 +38,4 @@ Removing a plugin and revoking its Elta connection are separate actions. Revoke 
 
 Both packages carry the 512 px Elta logo. Codex uses it for the listing/composer; Claude may still display a generic client icon. This Git marketplace is separate from approval in public OpenAI/Anthropic directories. A parser, package build or installation is not a signed-in workflow proof.
 
-[Historical release notes](RELEASE-HISTORY.md) describe superseded candidates; they are not current setup instructions. [Privacy](https://sta.elta.no/privacy-policy) · [Terms](https://sta.elta.no/terms-of-service) · [Support](https://sta.elta.no/contact).
+[Historical release notes](RELEASE-HISTORY.md) describe superseded candidates; they are not current setup instructions. [Privacy](https://elta.no/privacy-policy) · [Terms](https://elta.no/terms-of-service) · [Support](https://elta.no/contact).
