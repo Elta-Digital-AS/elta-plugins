@@ -1,6 +1,14 @@
 # Historical plugin release notes
 
-The dated entry below records the current breaking candidate. Older snapshots describe earlier candidates and restrictions. Do not use them as setup or workflow instructions. Current versions and setup are in README.md and the installation guides; live discovery and consent remain authoritative.
+The newest entry below records the current candidate. Older snapshots describe earlier candidates and restrictions. Do not use them as setup or workflow instructions. Current versions and setup are in README.md and the installation guides; live discovery and consent remain authoritative.
+
+## 2026-12-07 — native 0.5.0 candidate
+
+Retargets the native Claude Code and Codex marketplaces and registered-app
+build instructions to `https://elta.no/api/mcp`. The registered-app builder
+remains at 0.3.0. The catalog still covers 94 operations, 20 scopes and 16 sync
+modes. Existing OAuth connections need to reconnect and consent for the new
+resource. Client acceptance for the new endpoint remains unverified.
 
 ## 2026-11-17 — native 0.4.0 / registered-app 0.3.0 candidate (breaking)
 

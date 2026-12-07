@@ -50,6 +50,6 @@ Remove/disable the plugin in the host when desired. Separately revoke the Elta c
 
 The MIT license included with the package covers plugin materials only, not the Elta service or server implementation.
 
-[Privacy policy](https://sta.elta.no/privacy-policy) · [Terms](https://sta.elta.no/terms-of-service) · [Support](https://sta.elta.no/contact)
+[Privacy policy](https://elta.no/privacy-policy) · [Terms](https://elta.no/terms-of-service) · [Support](https://elta.no/contact)
 
 [Historical release notes](RELEASE-HISTORY.md) preserve superseded candidate restrictions; do not use them as current instructions. For a general request, the skill requires only applicable shared and domain guides. Native-client load selection remains unverified, even when every referenced file is present.

@@ -9,7 +9,7 @@ import zipfile
 
 from build import APP_ID, ROOT, build, target_url
 
-URL = 'https://sta.elta.no/api/mcp'
+URL = 'https://elta.no/api/mcp'
 APP = 'asdk_app_' + 'a' * 32
 CLIENT = 'elta_app_AbCdEfGhIjKlMnOpQ'
 DESCRIPTION_GROUPS = [
@@ -182,12 +182,12 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(app['apps']['elta']['id'], APP)
 
     def test_rejects_credentials_queries_fragments_non_https_or_other_resources(self):
-        for url in ['http://sta.elta.no/api/mcp', 'https://user:secret@sta.elta.no/api/mcp',
+        for url in ['http://elta.no/api/mcp', 'https://user:secret@elta.no/api/mcp',
                     URL + '?access_token=secret', URL + '#secret', URL + '/extra',
-                    'https://sta.elta.no/api/v1', 'https://sta.elta.no:444/api/mcp',
-                    'https://sta.elta.no /api/mcp', 'https://sta.elta.no:bad/api/mcp', 'https://${API_KEY}.example.com/api/mcp',
+                    'https://elta.no/api/v1', 'https://elta.no:444/api/mcp',
+                    'https://elta.no /api/mcp', 'https://elta.no:bad/api/mcp', 'https://${API_KEY}.example.com/api/mcp',
                     'https://%24SECRET.example.com/api/mcp', URL + '?', URL + '#',
-                    'https://@sta.elta.no/api/mcp']:
+                    'https://@elta.no/api/mcp']:
             with self.subTest(url=url), self.assertRaisesRegex(ValueError, 'MCP_TARGET_INVALID'):
                 target_url(url)
         self.assertEqual(target_url(URL), URL)

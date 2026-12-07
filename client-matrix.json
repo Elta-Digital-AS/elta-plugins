@@ -1,7 +1,7 @@
 {
   "recordedOn": null,
   "acceptance": "unverified",
-  "target": "https://sta.elta.no/api/mcp",
+  "target": "https://elta.no/api/mcp",
   "requiredCases": [
     "install-and-activate",
     "tool-discovery",
@@ -494,19 +494,15 @@
   "limitations": [
     "No approved marketplace listing or installable public release is claimed.",
     "Claude chat and Cowork require separate native validation.",
-    "The staging endpoint will later move to the production domain.",
     "Independent workspace connections require the corresponding Elta server update and native-client verification."
   ],
   "catalogSha256": "6d48334a3e3ff7c6b705a55d66bf5f08bd1897a6f27992f98071ffa289ba57fe",
   "launchPackaging": {
-    "nativeVersion": "0.4.0",
-    "pinnedPublicSource": "62b30597efe2b21ef46ee885dc72b9c39215de60",
+    "nativeVersion": "0.5.0",
     "publicSourceReleaseBlocker": {
       "status": "open",
       "ciPin": ".github/workflows/workflow.yml:265",
-      "prepareCheck": "PLUGIN_PREPARE_DRIFT",
-      "nativeMarketplaceCheck": "NATIVE_MARKETPLACE_DRIFT",
-      "nextRelease": "Bump the native marketplace version beyond the published 0.4.0, regenerate the native marketplace trees, publish them with the updated plugin source, then pin the resulting public commit in CI."
+      "nextRelease": "Publish the regenerated native 0.5.0 marketplace trees with the matching plugin source and verify the application CI pin against the published commit."
     },
     "privateInstallAcceptance": "unverified",
     "directoryApproval": "unverified",

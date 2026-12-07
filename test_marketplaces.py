@@ -18,18 +18,25 @@ class MarketplaceTest(unittest.TestCase):
         output = self.root / 'built'
         build_marketplaces(output)
         release = json.loads((ROOT / 'marketplace-release.json').read_text())
+        matrix = json.loads((ROOT / 'client-matrix.json').read_text())
+        self.assertEqual(release['resource'], 'https://elta.no/api/mcp')
+        self.assertEqual(release['resource'], matrix['target'])
+        self.assertEqual(release['version'], matrix['launchPackaging']['nativeVersion'])
         claude = json.loads((output / 'plugins/claude/.mcp.json').read_text())
         server = claude['mcpServers']['elta']
+        self.assertEqual(server['url'], release['resource'])
         self.assertEqual(server['oauth'], {'scopes': ' '.join(release['scopes'])})
         codex = json.loads((output / 'plugins/codex/.mcp.json').read_text())
         self.assertEqual(codex['mcpServers']['elta'], {
             'url': release['resource'], 'scopes': release['scopes']})
         manifest = json.loads((output / 'plugins/codex/.codex-plugin/plugin.json').read_text())
+        self.assertEqual(manifest['version'], release['version'])
         self.assertEqual(manifest['mcpServers'], './.mcp.json')
         self.assertEqual(manifest['interface']['logo'], './assets/elta-logo.png')
         self.assertEqual(manifest['interface']['composerIcon'], './assets/elta-logo.png')
         self.assertEqual(manifest['interface']['brandColor'], '#079669')
         claude_manifest = json.loads((output / 'plugins/claude/.claude-plugin/plugin.json').read_text())
+        self.assertEqual(claude_manifest['version'], release['version'])
         self.assertEqual(claude_manifest['icon'], './assets/elta-logo.png')
         self.assertFalse((output / 'plugins/codex/.app.json').exists())
         for platform in ['claude', 'codex']:
